@@ -1,4 +1,4 @@
-Lis d'abord le sujet dans docs/sujet et le cours dans docs/cours 
+Lis d'abord le sujet dans docs/sujets et le cours dans docs/cours 
 
 Je suis étudiante en BUT, module R3.04 (Java). Je fais SEULE le projet de fin de module « Sujet 2 : Gestion de tâches », à rendre le 18/12 avec une soutenance orale.
 
