@@ -103,4 +103,54 @@ public class Tache implements Serializable
     {
         return importance;
     }
+
+    /**
+     * Modifie le type de la tâche.
+     *
+     * @param type le nouveau type de la tâche
+     */
+    public void setType(String type)
+    {
+        this.type = type;
+    }
+
+    /**
+     * Modifie le nom de la tâche.
+     *
+     * @param nom le nouveau nom de la tâche
+     */
+    public void setNom(String nom)
+    {
+        this.nom = nom;
+    }
+
+    /**
+     * Modifie la description de la tâche.
+     *
+     * @param description la nouvelle description de la tâche
+     */
+    public void setDescription(String description)
+    {
+        this.description = description;
+    }
+
+    /**
+     * Modifie la date limite de la tâche.
+     *
+     * @param dateLimite la nouvelle date limite de la tâche
+     */
+    public void setDateLimite(LocalDate dateLimite)
+    {
+        this.dateLimite = dateLimite;
+    }
+
+    /**
+     * Modifie l'importance de la tâche.
+     *
+     * @param importance la nouvelle importance de la tâche
+     */
+    public void setImportance(String importance)
+    {
+        this.importance = importance;
+    }
 }
