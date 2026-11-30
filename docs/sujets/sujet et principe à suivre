@@ -1,0 +1,22 @@
+Principe
+
+Vous pouvez faire le projet seul ou en binôme dans un même groupe de TP. Vous choisirez un sujet parmi ceux qui vous sont proposés ci-dessous et développerez un logiciel en Java. Vous devrez :
+
+    Créer une interface graphique avec JavaFX.
+    Choisir un (ou plusieurs) design pattern et le justifier lors de la présentation.
+    Produire une documentation du code avec Javadoc. 
+    Produire un fichier JAR.
+
+
+18 décembre : présentation du projet en séance de TP, remise sur Ametice du code source, du JAR et des documentations.
+
+
+Sujet 2 : Gestion de tâches à effectuer
+
+Ce logiciel permettra de dresser une liste de tâches à effectuer. Ces tâches seront caractérisées par : type (travail, loisir, …), nom, description, date de création (récupérer automatiquement la date du jour), date limite, importance, etc.
+
+On devra pouvoir modifier ou supprimer une tâche.
+
+Ces informations seront sauvegardées (sérialisation d'objets ou base de données).
+
+Lors du lancement de l'application, les tâches à effectuer le jour même seront affichées dans une boîte de dialogue.
