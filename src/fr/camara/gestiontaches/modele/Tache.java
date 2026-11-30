@@ -1,0 +1,46 @@
+package fr.camara.gestiontaches.modele;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+
+/**
+ * Représente une tâche à effectuer.
+ * Une tâche possède un type, un nom, une description, une date de création
+ * (remplie automatiquement avec la date du jour), une date limite et une importance.
+ *
+ * @author CAMARA Aminata Sita
+ */
+public class Tache implements Serializable
+{
+    /** Type de la tâche (travail, loisir, ...). */
+    private String type;
+    /** Nom de la tâche. */
+    private String nom;
+    /** Description de la tâche. */
+    private String description;
+    /** Date de création, remplie automatiquement avec la date du jour. */
+    private LocalDate dateCreation;
+    /** Date avant laquelle la tâche doit être faite. */
+    private LocalDate dateLimite;
+    /** Importance de la tâche (faible, moyenne, haute). */
+    private String importance;
+
+    /**
+     * Crée une nouvelle tâche. La date de création est la date du jour.
+     *
+     * @param type        le type de la tâche (travail, loisir, ...)
+     * @param nom         le nom de la tâche
+     * @param description la description de la tâche
+     * @param dateLimite  la date avant laquelle la tâche doit être faite
+     * @param importance  l'importance de la tâche (faible, moyenne, haute)
+     */
+    public Tache(String type, String nom, String description, LocalDate dateLimite, String importance)
+    {
+        this.type = type;
+        this.nom = nom;
+        this.description = description;
+        this.dateCreation = LocalDate.now();
+        this.dateLimite = dateLimite;
+        this.importance = importance;
+    }
+}
