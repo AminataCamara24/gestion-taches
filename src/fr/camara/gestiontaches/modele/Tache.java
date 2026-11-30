@@ -43,4 +43,64 @@ public class Tache implements Serializable
         this.dateLimite = dateLimite;
         this.importance = importance;
     }
+
+    /**
+     * Retourne le type de la tâche.
+     *
+     * @return le type de la tâche
+     */
+    public String getType()
+    {
+        return type;
+    }
+
+    /**
+     * Retourne le nom de la tâche.
+     *
+     * @return le nom de la tâche
+     */
+    public String getNom()
+    {
+        return nom;
+    }
+
+    /**
+     * Retourne la description de la tâche.
+     *
+     * @return la description de la tâche
+     */
+    public String getDescription()
+    {
+        return description;
+    }
+
+    /**
+     * Retourne la date de création de la tâche.
+     *
+     * @return la date de création de la tâche
+     */
+    public LocalDate getDateCreation()
+    {
+        return dateCreation;
+    }
+
+    /**
+     * Retourne la date limite de la tâche.
+     *
+     * @return la date limite de la tâche
+     */
+    public LocalDate getDateLimite()
+    {
+        return dateLimite;
+    }
+
+    /**
+     * Retourne l'importance de la tâche.
+     *
+     * @return l'importance de la tâche
+     */
+    public String getImportance()
+    {
+        return importance;
+    }
 }
