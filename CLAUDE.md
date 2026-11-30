@@ -8,6 +8,8 @@ RÈGLES IMPORTANTES :
 - Tu expliques chaque morceau de code pour que je puisse le défendre à l'oral.
 - Tu réponds en français.
 
+Découpe chaque étape en petits commits et propose-moi un message de commit après chaque morceau
+
 CHOIX TECHNIQUES DÉJÀ FAITS :
 - Interface JavaFX écrite en Java (ch. 11) : TableView, GridPane, TextField, ComboBox, 2e fenêtre (Stage) pour ajouter/modifier, CSS en bonus.
 - Alert INFORMATION au lancement, Alert CONFIRMATION avant suppression (ch. 11).
