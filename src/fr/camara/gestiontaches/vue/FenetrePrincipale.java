@@ -6,10 +6,12 @@ import fr.camara.gestiontaches.modele.Tache;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 /**
@@ -24,6 +26,12 @@ public class FenetrePrincipale extends Application implements Observateur
     private GestionnaireTaches gestionnaire;
     /** Tableau qui affiche les tâches. */
     private TableView<Tache> tableau;
+    /** Bouton pour ajouter une tâche. */
+    private Button boutonAjouter;
+    /** Bouton pour modifier la tâche sélectionnée. */
+    private Button boutonModifier;
+    /** Bouton pour supprimer la tâche sélectionnée. */
+    private Button boutonSupprimer;
 
     /**
      * Construit et affiche la fenêtre principale.
@@ -46,8 +54,15 @@ public class FenetrePrincipale extends Application implements Observateur
         gestionnaire.ajouterObservateur(this);
         miseAJour();
 
+        boutonAjouter = new Button("Ajouter");
+        boutonModifier = new Button("Modifier");
+        boutonSupprimer = new Button("Supprimer");
+
+        HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer);
+
         BorderPane racine = new BorderPane();
         racine.setCenter(tableau);
+        racine.setBottom(barreBoutons);
 
         Scene scene = new Scene(racine, 900, 500);
         primaryStage.setTitle("Gestion de tâches");
