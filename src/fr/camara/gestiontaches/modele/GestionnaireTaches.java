@@ -1,5 +1,6 @@
 package fr.camara.gestiontaches.modele;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 /**
@@ -48,5 +49,42 @@ public class GestionnaireTaches
     public void supprimer(Tache tache)
     {
         taches.remove(tache);
+    }
+
+    /**
+     * Modifie les informations d'une tâche. La date de création ne change pas.
+     *
+     * @param tache       la tâche à modifier
+     * @param type        le nouveau type
+     * @param nom         le nouveau nom
+     * @param description la nouvelle description
+     * @param dateLimite  la nouvelle date limite
+     * @param importance  la nouvelle importance
+     */
+    public void modifier(Tache tache, String type, String nom, String description, LocalDate dateLimite, String importance)
+    {
+        tache.setType(type);
+        tache.setNom(nom);
+        tache.setDescription(description);
+        tache.setDateLimite(dateLimite);
+        tache.setImportance(importance);
+    }
+
+    /**
+     * Retourne les tâches à effectuer aujourd'hui.
+     *
+     * @return la liste des tâches dont la date limite est la date du jour
+     */
+    public ArrayList<Tache> getTachesDuJour()
+    {
+        ArrayList<Tache> tachesDuJour = new ArrayList<Tache>();
+        for (Tache tache : taches)
+        {
+            if (tache.estPourAujourdhui())
+            {
+                tachesDuJour.add(tache);
+            }
+        }
+        return tachesDuJour;
     }
 }
