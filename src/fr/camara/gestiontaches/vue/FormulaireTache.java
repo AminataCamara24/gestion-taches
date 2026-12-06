@@ -17,12 +17,14 @@ import javafx.stage.Stage;
 import java.time.LocalDate;
 
 /**
- * Fenêtre contenant le formulaire pour ajouter une tâche.
+ * Fenêtre contenant le formulaire pour ajouter ou modifier une tâche.
  *
  * @author CAMARA Aminata Sita
  */
 public class FormulaireTache
 {
+    /** Tâche à modifier, ou null si on ajoute une nouvelle tâche. */
+    private Tache tache;
     /** Fenêtre du formulaire. */
     private Stage fenetre;
     /** Champ pour le nom de la tâche. */
@@ -37,7 +39,7 @@ public class FormulaireTache
     private ComboBox<String> choixImportance;
 
     /**
-     * Construit le formulaire avec des valeurs par défaut.
+     * Construit un formulaire d'ajout avec des valeurs par défaut.
      */
     public FormulaireTache()
     {
@@ -95,6 +97,23 @@ public class FormulaireTache
     }
 
     /**
+     * Construit un formulaire de modification, rempli avec les valeurs de la tâche.
+     *
+     * @param tache la tâche à modifier
+     */
+    public FormulaireTache(Tache tache)
+    {
+        this();
+        this.tache = tache;
+        champNom.setText(tache.getNom());
+        choixType.setValue(tache.getType());
+        champDescription.setText(tache.getDescription());
+        choixDateLimite.setValue(tache.getDateLimite());
+        choixImportance.setValue(tache.getImportance());
+        fenetre.setTitle("Modifier une tâche");
+    }
+
+    /**
      * Affiche la fenêtre du formulaire.
      */
     public void afficher()
@@ -103,13 +122,17 @@ public class FormulaireTache
     }
 
     /**
-     * Vérifie la saisie, ajoute la tâche au gestionnaire et ferme le formulaire.
+     * Vérifie la saisie, ajoute ou modifie la tâche et ferme le formulaire.
      * Si le nom ou la date limite manque, un avertissement est affiché.
      */
     private void valider()
     {
+        GestionnaireTaches gestionnaire = GestionnaireTaches.getInstance();
+        String type = choixType.getValue();
         String nom = champNom.getText().trim();
+        String description = champDescription.getText();
         LocalDate dateLimite = choixDateLimite.getValue();
+        String importance = choixImportance.getValue();
 
         if (nom.equals("") || dateLimite == null)
         {
@@ -121,8 +144,14 @@ public class FormulaireTache
         }
         else
         {
-            Tache tache = new Tache(choixType.getValue(), nom, champDescription.getText(), dateLimite, choixImportance.getValue());
-            GestionnaireTaches.getInstance().ajouter(tache);
+            if (tache == null)
+            {
+                gestionnaire.ajouter(new Tache(type, nom, description, dateLimite, importance));
+            }
+            else
+            {
+                gestionnaire.modifier(tache, type, nom, description, dateLimite, importance);
+            }
             fenetre.close();
         }
     }
