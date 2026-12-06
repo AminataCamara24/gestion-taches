@@ -7,15 +7,19 @@ import java.util.ArrayList;
  * Gère la liste des tâches à effectuer.
  * Cette classe suit le pattern Singleton : il n'existe qu'un seul gestionnaire
  * dans l'application, obtenu avec la méthode getInstance.
+ * C'est aussi le sujet du pattern Observer : il prévient ses observateurs
+ * quand une tâche est ajoutée, modifiée ou supprimée.
  *
  * @author CAMARA Aminata Sita
  */
-public class GestionnaireTaches
+public class GestionnaireTaches implements Sujet
 {
     /** Unique instance du gestionnaire (pattern Singleton). */
     private static GestionnaireTaches instance;
     /** Liste de toutes les tâches. */
     private ArrayList<Tache> taches;
+    /** Liste des observateurs à prévenir à chaque changement. */
+    private ArrayList<Observateur> observateurs;
 
     /**
      * Crée un gestionnaire avec une liste de tâches vide.
@@ -24,6 +28,7 @@ public class GestionnaireTaches
     private GestionnaireTaches()
     {
         taches = new ArrayList<Tache>();
+        observateurs = new ArrayList<Observateur>();
     }
 
     /**
@@ -58,6 +63,7 @@ public class GestionnaireTaches
     public void ajouter(Tache tache)
     {
         taches.add(tache);
+        notifierObservateurs();
     }
 
     /**
@@ -68,6 +74,7 @@ public class GestionnaireTaches
     public void supprimer(Tache tache)
     {
         taches.remove(tache);
+        notifierObservateurs();
     }
 
     /**
@@ -87,6 +94,7 @@ public class GestionnaireTaches
         tache.setDescription(description);
         tache.setDateLimite(dateLimite);
         tache.setImportance(importance);
+        notifierObservateurs();
     }
 
     /**
@@ -105,5 +113,39 @@ public class GestionnaireTaches
             }
         }
         return tachesDuJour;
+    }
+
+    /**
+     * Ajoute un observateur à prévenir.
+     *
+     * @param observateur l'observateur à ajouter
+     */
+    @Override
+    public void ajouterObservateur(Observateur observateur)
+    {
+        observateurs.add(observateur);
+    }
+
+    /**
+     * Retire un observateur, qui ne sera plus prévenu.
+     *
+     * @param observateur l'observateur à retirer
+     */
+    @Override
+    public void retirerObservateur(Observateur observateur)
+    {
+        observateurs.remove(observateur);
+    }
+
+    /**
+     * Prévient tous les observateurs d'un changement.
+     */
+    @Override
+    public void notifierObservateurs()
+    {
+        for (Observateur observateur : observateurs)
+        {
+            observateur.miseAJour();
+        }
     }
 }
