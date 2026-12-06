@@ -1,5 +1,8 @@
 package fr.camara.gestiontaches.modele;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -146,6 +149,28 @@ public class GestionnaireTaches implements Sujet
         for (Observateur observateur : observateurs)
         {
             observateur.miseAJour();
+        }
+    }
+
+    /**
+     * Sauvegarde la liste des tâches dans un fichier par sérialisation.
+     *
+     * @param nomFichier le nom du fichier à écrire
+     * @return true si la sauvegarde a réussi, false sinon
+     */
+    public boolean sauvegarder(String nomFichier)
+    {
+        try
+        {
+            ObjectOutputStream fichier = new ObjectOutputStream(new FileOutputStream(nomFichier));
+            fichier.writeObject(taches);
+            fichier.close();
+            return true;
+        }
+        catch (IOException e)
+        {
+            System.out.println("Erreur de sauvegarde : " + e.getMessage());
+            return false;
         }
     }
 }
