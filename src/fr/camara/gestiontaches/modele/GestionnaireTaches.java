@@ -1,7 +1,10 @@
 package fr.camara.gestiontaches.modele;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -170,6 +173,35 @@ public class GestionnaireTaches implements Sujet
         catch (IOException e)
         {
             System.out.println("Erreur de sauvegarde : " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Charge la liste des tâches depuis un fichier, puis prévient les observateurs.
+     * Si le fichier n'existe pas encore (premier lancement), la liste ne change pas.
+     *
+     * @param nomFichier le nom du fichier à lire
+     * @return false si le fichier existe mais n'a pas pu être lu, true sinon
+     */
+    public boolean charger(String nomFichier)
+    {
+        File f = new File(nomFichier);
+        if (!f.exists())
+        {
+            return true;
+        }
+        try
+        {
+            ObjectInputStream fichier = new ObjectInputStream(new FileInputStream(f));
+            taches = (ArrayList<Tache>) fichier.readObject();
+            fichier.close();
+            notifierObservateurs();
+            return true;
+        }
+        catch (IOException | ClassNotFoundException e)
+        {
+            System.out.println("Erreur de chargement : " + e.getMessage());
             return false;
         }
     }
