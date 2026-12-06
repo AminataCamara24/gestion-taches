@@ -1,17 +1,30 @@
 package fr.camara.gestiontaches.vue;
 
+import fr.camara.gestiontaches.modele.GestionnaireTaches;
+import fr.camara.gestiontaches.modele.Observateur;
+import fr.camara.gestiontaches.modele.Tache;
 import javafx.application.Application;
+import javafx.collections.FXCollections;
 import javafx.scene.Scene;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 /**
  * Fenêtre principale de l'application de gestion de tâches.
+ * C'est un observateur du gestionnaire : son tableau se met à jour à chaque changement.
  *
  * @author CAMARA Aminata Sita
  */
-public class FenetrePrincipale extends Application
+public class FenetrePrincipale extends Application implements Observateur
 {
+    /** Gestionnaire qui contient les tâches à afficher. */
+    private GestionnaireTaches gestionnaire;
+    /** Tableau qui affiche les tâches. */
+    private TableView<Tache> tableau;
+
     /**
      * Construit et affiche la fenêtre principale.
      *
@@ -20,12 +33,51 @@ public class FenetrePrincipale extends Application
     @Override
     public void start(Stage primaryStage)
     {
+        gestionnaire = GestionnaireTaches.getInstance();
+
+        tableau = new TableView<Tache>();
+        ajouterColonne("Nom", "nom", 150);
+        ajouterColonne("Type", "type", 100);
+        ajouterColonne("Description", "description", 290);
+        ajouterColonne("Créée le", "dateCreation", 110);
+        ajouterColonne("Date limite", "dateLimite", 110);
+        ajouterColonne("Importance", "importance", 110);
+
+        gestionnaire.ajouterObservateur(this);
+        miseAJour();
+
         BorderPane racine = new BorderPane();
+        racine.setCenter(tableau);
 
         Scene scene = new Scene(racine, 900, 500);
         primaryStage.setTitle("Gestion de tâches");
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+
+    /**
+     * Ajoute une colonne au tableau.
+     *
+     * @param titre    le titre affiché en haut de la colonne
+     * @param attribut le nom de l'attribut de Tache à afficher
+     * @param largeur  la largeur de la colonne en pixels
+     */
+    private void ajouterColonne(String titre, String attribut, int largeur)
+    {
+        TableColumn<Tache, Object> colonne = new TableColumn<Tache, Object>(titre);
+        colonne.setCellValueFactory(new PropertyValueFactory<Tache, Object>(attribut));
+        colonne.setPrefWidth(largeur);
+        tableau.getColumns().add(colonne);
+    }
+
+    /**
+     * Met à jour le tableau avec les tâches du gestionnaire.
+     */
+    @Override
+    public void miseAJour()
+    {
+        tableau.setItems(FXCollections.observableArrayList(gestionnaire.getTaches()));
+        tableau.refresh();
     }
 
     /**
