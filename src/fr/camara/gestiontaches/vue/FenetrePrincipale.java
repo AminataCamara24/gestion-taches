@@ -11,12 +11,14 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import java.util.Optional;
 
 /**
  * Fenêtre principale de l'application de gestion de tâches.
@@ -84,6 +86,15 @@ public class FenetrePrincipale extends Application implements Observateur
             }
         });
 
+        boutonSupprimer.setOnAction(new EventHandler<ActionEvent>()
+        {
+            @Override
+            public void handle(ActionEvent event)
+            {
+                supprimerSelection();
+            }
+        });
+
         HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer);
 
         BorderPane racine = new BorderPane();
@@ -140,17 +151,50 @@ public class FenetrePrincipale extends Application implements Observateur
         Tache tache = tableau.getSelectionModel().getSelectedItem();
         if (tache == null)
         {
-            Alert alert = new Alert(AlertType.WARNING);
-            alert.setTitle("Aucune sélection");
-            alert.setHeaderText("Aucune tâche sélectionnée");
-            alert.setContentText("Cliquez d'abord sur une tâche du tableau.");
-            alert.showAndWait();
+            afficherAucuneSelection();
         }
         else
         {
             FormulaireTache formulaire = new FormulaireTache(tache);
             formulaire.afficher();
         }
+    }
+
+    /**
+     * Supprime la tâche sélectionnée dans le tableau, après confirmation.
+     * Si aucune tâche n'est sélectionnée, un avertissement est affiché.
+     */
+    private void supprimerSelection()
+    {
+        Tache tache = tableau.getSelectionModel().getSelectedItem();
+        if (tache == null)
+        {
+            afficherAucuneSelection();
+        }
+        else
+        {
+            Alert alert = new Alert(AlertType.CONFIRMATION);
+            alert.setTitle("Confirmation");
+            alert.setHeaderText("Voulez-vous supprimer cette tâche ?");
+            alert.setContentText(tache.toString());
+            Optional<ButtonType> resultat = alert.showAndWait();
+            if (resultat.isPresent() && resultat.get() == ButtonType.OK)
+            {
+                gestionnaire.supprimer(tache);
+            }
+        }
+    }
+
+    /**
+     * Affiche un avertissement quand aucune tâche n'est sélectionnée.
+     */
+    private void afficherAucuneSelection()
+    {
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setTitle("Aucune sélection");
+        alert.setHeaderText("Aucune tâche sélectionnée");
+        alert.setContentText("Cliquez d'abord sur une tâche du tableau.");
+        alert.showAndWait();
     }
 
     /**
