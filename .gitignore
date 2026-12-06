@@ -2,3 +2,4 @@ docs/cours/
 
 bin/
 *.class
+*.dat
