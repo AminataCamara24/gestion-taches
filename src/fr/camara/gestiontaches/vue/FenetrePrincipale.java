@@ -5,6 +5,8 @@ import fr.camara.gestiontaches.modele.Observateur;
 import fr.camara.gestiontaches.modele.Tache;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
@@ -57,6 +59,16 @@ public class FenetrePrincipale extends Application implements Observateur
         boutonAjouter = new Button("Ajouter");
         boutonModifier = new Button("Modifier");
         boutonSupprimer = new Button("Supprimer");
+
+        boutonAjouter.setOnAction(new EventHandler<ActionEvent>()
+        {
+            @Override
+            public void handle(ActionEvent event)
+            {
+                FormulaireTache formulaire = new FormulaireTache();
+                formulaire.afficher();
+            }
+        });
 
         HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer);
 
