@@ -5,20 +5,39 @@ import java.util.ArrayList;
 
 /**
  * Gère la liste des tâches à effectuer.
+ * Cette classe suit le pattern Singleton : il n'existe qu'un seul gestionnaire
+ * dans l'application, obtenu avec la méthode getInstance.
  *
  * @author CAMARA Aminata Sita
  */
 public class GestionnaireTaches
 {
+    /** Unique instance du gestionnaire (pattern Singleton). */
+    private static GestionnaireTaches instance;
     /** Liste de toutes les tâches. */
     private ArrayList<Tache> taches;
 
     /**
      * Crée un gestionnaire avec une liste de tâches vide.
+     * Le constructeur est privé pour empêcher la création d'un autre gestionnaire.
      */
-    public GestionnaireTaches()
+    private GestionnaireTaches()
     {
         taches = new ArrayList<Tache>();
+    }
+
+    /**
+     * Retourne l'unique gestionnaire de tâches. Il est créé au premier appel.
+     *
+     * @return l'unique instance de GestionnaireTaches
+     */
+    public static GestionnaireTaches getInstance()
+    {
+        if (instance == null)
+        {
+            instance = new GestionnaireTaches();
+        }
+        return instance;
     }
 
     /**
