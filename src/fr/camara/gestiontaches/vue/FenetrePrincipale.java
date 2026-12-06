@@ -26,6 +26,8 @@ import javafx.stage.Stage;
  */
 public class FenetrePrincipale extends Application implements Observateur
 {
+    /** Nom du fichier où les tâches sont enregistrées. */
+    private static final String FICHIER = "taches.dat";
     /** Gestionnaire qui contient les tâches à afficher. */
     private GestionnaireTaches gestionnaire;
     /** Tableau qui affiche les tâches. */
@@ -55,6 +57,7 @@ public class FenetrePrincipale extends Application implements Observateur
         ajouterColonne("Date limite", "dateLimite", 110);
         ajouterColonne("Importance", "importance", 110);
 
+        chargerTaches();
         gestionnaire.ajouterObservateur(this);
         miseAJour();
 
@@ -106,6 +109,26 @@ public class FenetrePrincipale extends Application implements Observateur
         colonne.setCellValueFactory(new PropertyValueFactory<Tache, Object>(attribut));
         colonne.setPrefWidth(largeur);
         tableau.getColumns().add(colonne);
+    }
+
+    /**
+     * Charge les tâches enregistrées et active la sauvegarde automatique.
+     * Si le fichier est illisible, la sauvegarde reste désactivée pour ne pas l'écraser.
+     */
+    private void chargerTaches()
+    {
+        if (gestionnaire.charger(FICHIER))
+        {
+            gestionnaire.ajouterObservateur(new SauvegardeAutomatique(FICHIER));
+        }
+        else
+        {
+            Alert alert = new Alert(AlertType.ERROR);
+            alert.setTitle("Erreur de chargement");
+            alert.setHeaderText("Le fichier " + FICHIER + " est illisible");
+            alert.setContentText("Les changements ne seront pas enregistrés.");
+            alert.showAndWait();
+        }
     }
 
     /**
