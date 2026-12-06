@@ -8,6 +8,8 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -70,6 +72,15 @@ public class FenetrePrincipale extends Application implements Observateur
             }
         });
 
+        boutonModifier.setOnAction(new EventHandler<ActionEvent>()
+        {
+            @Override
+            public void handle(ActionEvent event)
+            {
+                modifierSelection();
+            }
+        });
+
         HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer);
 
         BorderPane racine = new BorderPane();
@@ -95,6 +106,28 @@ public class FenetrePrincipale extends Application implements Observateur
         colonne.setCellValueFactory(new PropertyValueFactory<Tache, Object>(attribut));
         colonne.setPrefWidth(largeur);
         tableau.getColumns().add(colonne);
+    }
+
+    /**
+     * Ouvre le formulaire rempli avec la tâche sélectionnée dans le tableau.
+     * Si aucune tâche n'est sélectionnée, un avertissement est affiché.
+     */
+    private void modifierSelection()
+    {
+        Tache tache = tableau.getSelectionModel().getSelectedItem();
+        if (tache == null)
+        {
+            Alert alert = new Alert(AlertType.WARNING);
+            alert.setTitle("Aucune sélection");
+            alert.setHeaderText("Aucune tâche sélectionnée");
+            alert.setContentText("Cliquez d'abord sur une tâche du tableau.");
+            alert.showAndWait();
+        }
+        else
+        {
+            FormulaireTache formulaire = new FormulaireTache(tache);
+            formulaire.afficher();
+        }
     }
 
     /**
