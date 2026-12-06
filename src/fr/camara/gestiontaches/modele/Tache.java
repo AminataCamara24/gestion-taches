@@ -25,6 +25,8 @@ public class Tache implements Serializable
     /** Importance de la tâche (faible, moyenne, haute). */
     private String importance;
 
+    
+
     /**
      * Crée une nouvelle tâche. La date de création est la date du jour.
      *
@@ -152,5 +154,25 @@ public class Tache implements Serializable
     public void setImportance(String importance)
     {
         this.importance = importance;
+    }
+
+    /**
+     * Indique si la tâche est à effectuer aujourd'hui.
+     *
+     * @return true si la date limite est la date du jour, false sinon
+     */
+    public boolean estPourAujourdhui()
+    {
+        return dateLimite.isEqual(LocalDate.now());
+    }
+
+    /**
+     * Retourne la tâche sous forme de texte.
+     *
+     * @return le nom, le type, l'importance et la date limite de la tâche
+     */
+    public String toString()
+    {
+        return nom + " (" + type + ", importance " + importance + ", pour le " + dateLimite + ")";
     }
 }
