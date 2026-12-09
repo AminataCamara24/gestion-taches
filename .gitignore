@@ -3,3 +3,5 @@ docs/cours/
 bin/
 *.class
 *.dat
+doc/
+*.jar
