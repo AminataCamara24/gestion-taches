@@ -58,6 +58,7 @@ public class FormulaireTache
         choixImportance.setValue("moyenne");
 
         Button boutonValider = new Button("Valider");
+        boutonValider.setId("boutonValider");
         boutonValider.setOnAction(new EventHandler<ActionEvent>()
         {
             @Override
@@ -68,6 +69,7 @@ public class FormulaireTache
         });
 
         Button boutonAnnuler = new Button("Annuler");
+        boutonAnnuler.setId("boutonAnnuler");
         boutonAnnuler.setOnAction(new EventHandler<ActionEvent>()
         {
             @Override
@@ -78,6 +80,7 @@ public class FormulaireTache
         });
 
         GridPane grille = new GridPane();
+        grille.getStyleClass().add("formulaire");
         grille.add(new Label("Nom"), 0, 0);
         grille.add(champNom, 1, 0);
         grille.add(new Label("Type"), 0, 1);
@@ -93,7 +96,9 @@ public class FormulaireTache
 
         fenetre = new Stage();
         fenetre.setTitle("Ajouter une tâche");
-        fenetre.setScene(new Scene(grille, 350, 250));
+        Scene scene = new Scene(grille, 380, 320);
+        scene.getStylesheets().add("style.css");
+        fenetre.setScene(scene);
     }
 
     /**

@@ -70,6 +70,9 @@ public class FenetrePrincipale extends Application implements Observateur
         boutonAjouter = new Button("Ajouter");
         boutonModifier = new Button("Modifier");
         boutonSupprimer = new Button("Supprimer");
+        boutonAjouter.setId("boutonAjouter");
+        boutonModifier.setId("boutonModifier");
+        boutonSupprimer.setId("boutonSupprimer");
 
         boutonAjouter.setOnAction(new EventHandler<ActionEvent>()
         {
@@ -101,6 +104,8 @@ public class FenetrePrincipale extends Application implements Observateur
 
         Button boutonTriDate = new Button("Trier par date");
         Button boutonTriNom = new Button("Trier par nom");
+        boutonTriDate.getStyleClass().add("bouton-tri");
+        boutonTriNom.getStyleClass().add("bouton-tri");
 
         boutonTriDate.setOnAction(new EventHandler<ActionEvent>()
         {
@@ -121,12 +126,14 @@ public class FenetrePrincipale extends Application implements Observateur
         });
 
         HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer, boutonTriDate, boutonTriNom);
+        barreBoutons.getStyleClass().add("barre-boutons");
 
         BorderPane racine = new BorderPane();
         racine.setCenter(tableau);
         racine.setBottom(barreBoutons);
 
         Scene scene = new Scene(racine, 900, 500);
+        scene.getStylesheets().add("style.css");
         primaryStage.setTitle("Gestion de tâches");
         primaryStage.setScene(scene);
         primaryStage.show();
