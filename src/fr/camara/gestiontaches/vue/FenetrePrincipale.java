@@ -18,6 +18,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import fr.camara.gestiontaches.modele.TriParDateLimite;
+import fr.camara.gestiontaches.modele.TriParNom;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Optional;
 
 /**
@@ -95,7 +99,28 @@ public class FenetrePrincipale extends Application implements Observateur
             }
         });
 
-        HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer);
+        Button boutonTriDate = new Button("Trier par date");
+        Button boutonTriNom = new Button("Trier par nom");
+
+        boutonTriDate.setOnAction(new EventHandler<ActionEvent>()
+        {
+            @Override
+            public void handle(ActionEvent event)
+            {
+                gestionnaire.trier(new TriParDateLimite());
+            }
+        });
+
+        boutonTriNom.setOnAction(new EventHandler<ActionEvent>()
+        {
+            @Override
+            public void handle(ActionEvent event)
+            {
+                gestionnaire.trier(new TriParNom());
+            }
+        });
+
+        HBox barreBoutons = new HBox(10, boutonAjouter, boutonModifier, boutonSupprimer, boutonTriDate, boutonTriNom);
 
         BorderPane racine = new BorderPane();
         racine.setCenter(tableau);
@@ -105,6 +130,33 @@ public class FenetrePrincipale extends Application implements Observateur
         primaryStage.setTitle("Gestion de tâches");
         primaryStage.setScene(scene);
         primaryStage.show();
+
+        afficherTachesDuJour();
+    }
+
+    /**
+     * Affiche dans une boîte de dialogue les tâches à effectuer aujourd'hui.
+     */
+    private void afficherTachesDuJour()
+    {
+        ArrayList<Tache> tachesDuJour = gestionnaire.getTachesDuJour();
+        String texte = "";
+        if (tachesDuJour.isEmpty())
+        {
+            texte = "Aucune tâche à effectuer aujourd'hui.";
+        }
+        else
+        {
+            for (Tache tache : tachesDuJour)
+            {
+                texte = texte + "- " + tache.getNom() + " (importance " + tache.getImportance() + ")\n";
+            }
+        }
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Tâches du jour");
+        alert.setHeaderText("À faire aujourd'hui (" + LocalDate.now() + ")");
+        alert.setContentText(texte);
+        alert.showAndWait();
     }
 
     /**
