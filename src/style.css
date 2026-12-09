@@ -1,0 +1,82 @@
+/* Feuille de style de l'application Gestion de tâches */
+
+/* Fond général des fenêtres */
+.root {
+    -fx-background-color: #f4f6fb;
+    -fx-font-size: 13px;
+}
+
+/* Tous les boutons : texte blanc, coins arrondis, curseur en forme de main */
+Button {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+/* Couleur de chaque bouton (sélecteurs d'ID) */
+#boutonAjouter {
+    -fx-background-color: #2ecc71;
+}
+
+#boutonModifier {
+    -fx-background-color: #f39c12;
+}
+
+#boutonSupprimer {
+    -fx-background-color: #e74c3c;
+}
+
+#boutonValider {
+    -fx-background-color: #2ecc71;
+}
+
+#boutonAnnuler {
+    -fx-background-color: #95a5a6;
+}
+
+/* Les deux boutons de tri ont la même couleur (sélecteur de classe) */
+.bouton-tri {
+    -fx-background-color: #3498db;
+}
+
+/* Bouton survolé par la souris : légèrement plus sombre */
+Button:hover {
+    -fx-opacity: 0.85;
+}
+
+/* Barre de boutons en bas de la fenêtre principale */
+.barre-boutons {
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+    -fx-background-color: #2c3e50;
+}
+
+/* Tableau des tâches */
+.table-view {
+    -fx-border-color: #d0d7e2;
+}
+
+.table-view .column-header {
+    -fx-background-color: #34495e;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Grille du formulaire : espaces entre les cases et marge autour */
+.formulaire {
+    -fx-hgap: 10px;
+    -fx-vgap: 12px;
+    -fx-padding: 20px;
+}
+
+/* Champs de saisie du formulaire */
+TextField, ComboBox, DatePicker {
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
