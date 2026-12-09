@@ -8,6 +8,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 /**
  * Gère la liste des tâches à effectuer.
@@ -119,6 +121,18 @@ public class GestionnaireTaches implements Sujet
             }
         }
         return tachesDuJour;
+    }
+
+    /**
+     * Trie les tâches selon la stratégie de tri donnée (pattern Strategy),
+     * puis prévient les observateurs pour que le tableau s'affiche dans le nouvel ordre.
+     *
+     * @param strategie le comparateur qui décide de l'ordre des tâches
+     */
+    public void trier(Comparator<Tache> strategie)
+    {
+        Collections.sort(taches, strategie);
+        notifierObservateurs();
     }
 
     /**
