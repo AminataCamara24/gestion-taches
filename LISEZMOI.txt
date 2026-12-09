@@ -1,0 +1,27 @@
+Projet R3.04 - Sujet 2 : Gestion de tâches
+Auteur : CAMARA Aminata Sita
+
+Contenu du dossier
+------------------
+src/               code source (paquetages modele, vue et test) et style.css
+GestionTaches.jar  l'application
+doc/               la documentation Javadoc (ouvrir doc/index.html)
+manifest.txt       le manifest utilisé pour créer le JAR
+lancer.sh          script pour compiler et lancer depuis le code source
+
+Lancer l'application
+--------------------
+JavaFX n'est pas inclus dans Java : il faut indiquer où il se trouve.
+
+    java --module-path CHEMIN_VERS_JAVAFX/lib --add-modules javafx.controls -jar GestionTaches.jar
+
+Les tâches sont enregistrées dans le fichier taches.dat, créé dans le dossier
+depuis lequel on lance l'application.
+
+Design patterns utilisés
+------------------------
+- Singleton : GestionnaireTaches (un seul gestionnaire dans toute l'application)
+- Observer  : la fenêtre principale et la sauvegarde automatique sont prévenues
+              à chaque ajout, modification, suppression ou tri
+- Strategy  : les tris (TriParDateLimite, TriParNom) sont des Comparator
+              passés à la méthode trier du gestionnaire
